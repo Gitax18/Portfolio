@@ -56,19 +56,19 @@ export const projects = [
     live: 'https://readmely.gitanshu.me',
   },
   {
-    id: 'salon',
-    title: 'Salon Queue',
-    description: 'Live queue for a hair salon, with screens for customers, staff and the waiting-room TV.',
-    tags: ['React', 'Express', 'Tailwind'],
-    repo: 'https://github.com/Gitax18/itp-salon-queue-project',
-    live: 'https://itp-salon-queue-project.vercel.app',
-  },
-  {
     id: 'tally',
     title: 'Tally',
     description: 'Self-hosted, cookie-free web analytics. Add one line to your site to see visitors, top pages and where traffic comes from, without tracking anyone personally.',
     tags: ['Go', 'PostgreSQL', 'Next.js', 'Heroku', 'Vercel'],
     repo: 'https://github.com/Gitax18/tally',
+    live: 'https://tally.gitanshu.me',
+  },
+  {
+    id: 'trackcode',
+    title: 'TrackCode',
+    description: 'One DSA problem a day, in front of your friends. It spots your LeetCode and TakeUForward solves, keeps your streak, and reminds you by email or Telegram.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Heroku', 'Vercel'],
+    live: 'https://trackcode.gitanshu.me',
   },
   {
     id: 'socialsync',
