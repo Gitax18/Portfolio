@@ -1,27 +1,26 @@
-// Text wrapped in **double asterisks** is rendered bold.
+// In text, **double asterisks** make bold and [words](url) make a link.
+
+import readmelyScreen from './assets/readmely.webp'
+import readmelyScreenMobile from './assets/readmely-mobile.webp'
+import tallyScreen from './assets/tally.webp'
+import tallyScreenMobile from './assets/tally-mobile.webp'
+import trackcodeScreen from './assets/trackcode.webp'
+import trackcodeScreenMobile from './assets/trackcode-mobile.webp'
 
 export const profile = {
   name: 'Gitanshu Sankhla',
   role: 'Go backend & AI developer',
   location: 'Gandhinagar, India',
-  avatar: 'https://avatars.githubusercontent.com/u/77137963?v=4',
   github: 'https://github.com/Gitax18',
   linkedin: 'https://www.linkedin.com/in/gitanshu-sankhla',
   resume: 'https://drive.google.com/file/d/1lFvSMgc5k-WOewiOgT6b6ohYjuErJUlm/view',
   // Web3Forms access key for the contact form, read from VITE_WEB3FORMS_KEY at build time.
   contactFormKey: import.meta.env.VITE_WEB3FORMS_KEY ?? '',
   about:
-    'I build REST and gRPC services in Go, Postgres-backed job queues, and LLM pipelines with RAG and structured output. I ship them in Docker on AWS and GCP.',
+    'I build the parts that sit behind an API: Go services on Postgres, job queues, and LLM pipelines that have to cite their sources.',
+  now:
+    'Right now I’m doing my M.Sc. IT at Dhirubhai Ambani University and building [Readmely](https://readmely.gitanshu.me), [Tally](https://tally.gitanshu.me) and [TrackCode](https://trackcode.gitanshu.me). Most of what I make starts at a hackathon and keeps going after it ends.',
 }
-
-// The hero diagram: a request travelling through the layers I build.
-export const pipeline = [
-  { name: 'Request in', note: 'A client calls the service' },
-  { name: 'Go APIs', note: 'REST and gRPC services on OpenAPI contracts' },
-  { name: 'Data and job queues', note: 'PostgreSQL, Redis and pgvector, with background workers' },
-  { name: 'AI pipelines', note: 'RAG, embeddings and structured LLM output' },
-  { name: 'Shipped', outputs: ['Docker', 'Kubernetes', 'AWS', 'GCP', 'GitHub Actions'] },
-]
 
 export const experience = [
   {
@@ -40,62 +39,77 @@ export const experience = [
   },
 ]
 
+// Newest first. Each project has one description and three points: how it works, a detail, where it runs.
+// The screens are the top of each live site, at 1440 x 900 and as it looks on a phone.
 export const projects = [
-  {
-    id: 'readmely',
-    title: 'Readmely',
-    featured: true,
-    description: 'Give it a GitHub repo and it writes the README, draws architecture and database diagrams, and creates context files for AI coding tools.',
-    points: [
-      'A Go API hands work to Python AI workers through a Postgres job queue, with a Next.js frontend.',
-      'Uses RAG to pick the files that matter most, then checks that every file the AI cites really exists.',
-      'Runs on AWS EC2 in Docker, deployed automatically by GitHub Actions.',
-    ],
-    tags: ['Go', 'Python', 'Next.js', 'PostgreSQL', 'OpenAI', 'AWS'],
-    repo: 'https://github.com/Gitax18/readmely',
-    live: 'https://readmely.gitanshu.me',
-  },
-  {
-    id: 'tally',
-    title: 'Tally',
-    description: 'Self-hosted, cookie-free web analytics. Add one line to your site to see visitors, top pages and where traffic comes from, without tracking anyone personally.',
-    tags: ['Go', 'PostgreSQL', 'Next.js', 'Heroku', 'Vercel'],
-    repo: 'https://github.com/Gitax18/tally',
-    live: 'https://tally.gitanshu.me',
-  },
   {
     id: 'trackcode',
     title: 'TrackCode',
-    description: 'One DSA problem a day, in front of your friends. It spots your LeetCode and TakeUForward solves, keeps your streak, and reminds you by email or Telegram.',
+    date: 'Dec 2026',
+    screen: trackcodeScreen,
+    screenMobile: trackcodeScreenMobile,
+    description: 'A daily coding challenge with friends. Solve one DSA problem a day on LeetCode or TakeUForward, and a shared board shows who kept their streak.',
+    points: [
+      'A Node worker looks for new solves every five minutes and sends reminders by email or Telegram.',
+      'TakeUForward doesn’t show when a problem was solved, so the worker compares daily totals.',
+      'Runs on Vercel, with the worker on Heroku and one Postgres database between them.',
+    ],
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Heroku', 'Vercel'],
     live: 'https://trackcode.gitanshu.me',
   },
   {
-    id: 'socialsync',
-    title: 'Social Sync AI',
-    description: 'Write one description and get a post for every social platform. Built in 24 hours.',
-    tags: ['Next.js', 'Express', 'MongoDB', 'Groq'],
-    repo: 'https://github.com/Gitax18/social-sync-ai',
-    status: 'Hackathon',
+    id: 'tally',
+    title: 'Tally',
+    date: 'Nov 2026',
+    screen: tallyScreen,
+    screenMobile: tallyScreenMobile,
+    description: 'Web analytics you host yourself. One line of code shows your visitors, top pages and traffic sources, without cookies or tracking anyone personally.',
+    points: [
+      'A single Go service saves each visit in Postgres and throws away the visitor’s IP address.',
+      'The tracking script is only 807 bytes gzipped and never delays the page it runs on.',
+      'Runs on Heroku, with a password-protected Next.js dashboard on Vercel.',
+    ],
+    tags: ['Go', 'Next.js', 'PostgreSQL', 'Heroku', 'Vercel'],
+    repo: 'https://github.com/Gitax18/tally',
+    live: 'https://tally.gitanshu.me',
+  },
+  {
+    id: 'readmely',
+    title: 'Readmely',
+    date: 'Nov 2026',
+    screen: readmelyScreen,
+    screenMobile: readmelyScreenMobile,
+    description: 'Docs for any GitHub repo. Paste a link to get a README, architecture and database diagrams, and context files for AI coding tools.',
+    points: [
+      'A Go API hands work to Python AI workers through a job queue in Postgres, with a Next.js frontend.',
+      'Uses RAG to pick the files that matter most, then checks that every file the AI cites really exists.',
+      'Runs on AWS EC2 in Docker, deployed automatically by GitHub Actions.',
+    ],
+    tags: ['Go', 'Python', 'Next.js', 'PostgreSQL', 'AWS'],
+    repo: 'https://github.com/Gitax18/readmely',
+    live: 'https://readmely.gitanshu.me',
   },
 ]
 
 export const achievements = [
   {
-    title: 'Docker AI/ML Hackathon ’23',
-    text: 'Winner with ReadMeAI, an AI README generator.',
+    date: '2023',
+    title: 'Won the Docker AI/ML Hackathon',
+    text: 'With ReadMeAI, an AI README generator',
     link: { label: 'Read about it on the Docker blog', url: 'https://www.docker.com/blog/readmeai-an-ai-powered-readme-generator-for-developers/' },
   },
   {
-    title: 'NAMESPACE HackHazards ’25',
-    text: 'Top 100 out of 3,000+ ideas and 800+ submissions, with Docomate AI.',
+    date: '2025',
+    title: 'Top 100 at NAMESPACE HackHazards',
+    text: 'Out of 3,000+ ideas and 800+ submissions, with Docomate AI',
   },
 ]
 
 export const blog = [
   {
     title: 'ReadMeAI: An AI-powered README Generator for Developers',
-    text: 'On the Docker blog. Upload your code, describe it, and get Markdown you can edit.',
+    where: 'Docker blog',
+    text: 'Upload your code, describe it, and get Markdown you can edit.',
     url: 'https://www.docker.com/blog/readmeai-an-ai-powered-readme-generator-for-developers/',
   },
 ]
@@ -111,16 +125,19 @@ export const skills = [
 
 export const community = [
   {
+    date: 'Since Aug 2026',
     title: 'Programming Club, Dhirubhai Ambani University',
     role: 'Batch representative',
     text: 'During my M.Sc. IT at DAU, I contribute to the BlindC event, supervise intra-college competitive programming contests, and help run the club’s contests and events.',
   },
   {
+    date: 'Since Aug 2026',
     title: 'Microsoft Student Technical Club (MSTC), Dhirubhai Ambani University',
     role: 'Member',
     text: 'Also at DAU during my M.Sc. IT. I was a problem setter and project judge for the RepoReboot ’26 hackathon, and I mentor juniors and contribute to club activities.',
   },
   {
+    date: '2025',
     title: 'GDG Jodhpur',
     role: 'Volunteer',
     text: 'Active member of the developer community in Jodhpur. I volunteered backstage at DevFest ’25 Jodhpur, where I managed registrations, helped plan the event, and coordinated on-site tasks on the day.',

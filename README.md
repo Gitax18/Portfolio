@@ -4,7 +4,7 @@ A minimal one-page portfolio built with React and Vite. It follows the system li
 
 ## Sections
 
-Intro (with an animated diagram of the backend layers I build), Experience, Projects, Achievements, Writing, Skills, Community, Contact
+Intro (with a portrait drawn in Go code), Experience, Projects, Achievements, Writing, Skills, Community, Contact
 
 ## Getting started
 
@@ -26,6 +26,7 @@ src/
   App.jsx     page layout and section components
   icons.jsx   inline SVG icons
   index.css   theme tokens and styles
+  assets/     portrait, product screens and the code the portrait is drawn with
 ```
 
 To change the content, edit `src/data.js`; no component changes are needed for text, links or tags.

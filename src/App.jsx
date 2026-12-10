@@ -1,5 +1,8 @@
 import { useState } from 'react'
-import { profile, pipeline, experience, projects, achievements, blog, skills, community } from './data'
+import { profile, experience, projects, achievements, blog, skills, community } from './data'
+import portraitDark from './assets/portrait-dark.webp'
+import portraitLight from './assets/portrait-light.webp'
+import portraitText from './assets/tally-worker.txt?raw'
 import { ArrowIcon, GithubIcon, LinkedinIcon, ResumeIcon } from './icons'
 
 const YEAR = new Date().getFullYear()
@@ -14,9 +17,22 @@ const sections = [
   ['contact', 'Contact'],
 ]
 
-/* Renders **bold** segments from the plain strings in data.js. */
+/* Renders **bold** and [links](url) from the plain strings in data.js. */
 function Rich({ text }) {
-  return text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+  return text.split(/(\*\*.+?\*\*|\[.+?\]\(.+?\))/).map((part, i) => {
+    const link = part.match(/^\[(.+)\]\((.+)\)$/)
+    if (link) return <TextLink key={i} href={link[2]}>{link[1]}</TextLink>
+    if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>
+    return part
+  })
+}
+
+function TextLink({ children, ...props }) {
+  return (
+    <a className="link" target="_blank" rel="noreferrer" {...props}>
+      {children}
+    </a>
+  )
 }
 
 function Nav() {
@@ -53,12 +69,44 @@ function Nav() {
   )
 }
 
-function Section({ id, title, children }) {
+/* A photo shown through the letters of real Go code, from Tally's internal/ingest/worker.go. */
+function Portrait() {
+  return (
+    <div className="portrait">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcSet={portraitDark} />
+        <img
+          src={portraitLight}
+          width="900"
+          height="1000"
+          alt="Gitanshu Sankhla smiling, with curly hair, black glasses and a white shirt"
+          fetchPriority="high"
+        />
+      </picture>
+      <div className="portrait-code" aria-hidden="true" data-nosnippet="">{portraitText}</div>
+    </div>
+  )
+}
+
+/* Each section is a commit on the line that runs down the page. */
+function Section({ id, title, command, children }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`}>{title}</h2>
-      <div className="section-body">{children}</div>
+      <header className="section-head">
+        <h2 id={`${id}-title`}>{title}</h2>
+        {command && <code aria-hidden="true">{command}</code>}
+      </header>
+      {children}
     </section>
+  )
+}
+
+function Entry({ date, children }) {
+  return (
+    <article className="entry">
+      <p className="date">{date}</p>
+      <div className="entry-body">{children}</div>
+    </article>
   )
 }
 
@@ -84,43 +132,62 @@ function Points({ items }) {
   )
 }
 
-function ProjectLinks({ project }) {
+function ProfileLinks({ location }) {
   return (
-    <div className="actions">
-      {project.live && (
-        <a className="btn btn-primary" href={project.live} target="_blank" rel="noreferrer">
-          Open {project.title}
-        </a>
-      )}
-      {project.repo && (
-        <a className="btn" href={project.repo} target="_blank" rel="noreferrer">
-          <GithubIcon /> Code
-        </a>
-      )}
-    </div>
+    <ul className="profile-links">
+      <li>
+        <ResumeIcon />
+        <TextLink href={profile.resume} data-umami-event="resume-click" data-umami-event-location={location}>
+          Resume
+        </TextLink>
+      </li>
+      <li>
+        <GithubIcon />
+        <TextLink href={profile.github}>GitHub</TextLink>
+      </li>
+      <li>
+        <LinkedinIcon />
+        <TextLink href={profile.linkedin}>LinkedIn</TextLink>
+      </li>
+    </ul>
   )
 }
 
-function Pipeline() {
+function Project({ project }) {
+  const url = project.live ?? project.repo
   return (
-    <figure className="pipeline">
-      <ol>
-        {pipeline.map((step, i) => (
-          <li key={step.name} style={{ '--i': i }}>
-            <span className="step-name">{step.name}</span>
-            {step.note && <span className="step-note">{step.note}</span>}
-            {step.outputs && (
-              <ul className="outputs">
-                {step.outputs.map((o) => (
-                  <li key={o}>{o}</li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ol>
-      <figcaption>The layers I build, from the first request to deployment</figcaption>
-    </figure>
+    <article className="project">
+      <div className="project-text">
+        <p className="date">{project.date}</p>
+        <h3>
+          <a href={url} target="_blank" rel="noreferrer">
+            {project.title}
+          </a>
+        </h3>
+        <p className="project-about">{project.description}</p>
+        <Stack items={project.tags} />
+        <p className="project-links">
+          {project.live && <TextLink href={project.live}>{new URL(project.live).host}</TextLink>}
+          {project.repo && <TextLink href={project.repo}>Code</TextLink>}
+        </p>
+      </div>
+      <a className="project-screen" href={url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+        <picture>
+          <source media="(max-width: 600px)" srcSet={project.screenMobile} width="780" height="1308" />
+          <img src={project.screen} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+        </picture>
+      </a>
+      <Points items={project.points} />
+    </article>
+  )
+}
+
+/* The curve where the projects branch leaves the main line, or rejoins it. */
+function Curve({ merge }) {
+  return (
+    <svg className={merge ? 'curve curve-merge' : 'curve'} viewBox="0 0 32 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d={merge ? 'M32 0C32 36 0 28 0 64' : 'M0 0C0 36 32 28 32 64'} />
+    </svg>
   )
 }
 
@@ -197,8 +264,6 @@ function ContactForm() {
 }
 
 export default function App() {
-  const [featured, ...rest] = projects
-
   return (
     <>
       <Nav />
@@ -206,170 +271,95 @@ export default function App() {
       <main className="page" id="top">
         <section className="hero" aria-label="Introduction">
           <div className="hero-text">
-            <img className="avatar" src={profile.avatar} alt="" width="64" height="64" />
-            <h1>
-              <span>Gitanshu</span> <span>Sankhla</span>
-            </h1>
             <p className="role">
-              {profile.role}, based in {profile.location}
+              {profile.role} in {profile.location}
             </p>
+            <h1>{profile.name}</h1>
             <p className="about">{profile.about}</p>
-            <div className="actions">
-              <a
-                className="btn btn-primary"
-                href={profile.resume}
-                target="_blank"
-                rel="noreferrer"
-                data-umami-event="resume-click"
-                data-umami-event-location="hero"
-              >
-                <ResumeIcon /> Resume
-              </a>
-              <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
-                <GithubIcon /> GitHub
-              </a>
-            </div>
+            <p className="now">
+              <Rich text={profile.now} />
+            </p>
+            <ProfileLinks location="hero" />
           </div>
-          <Pipeline />
+          <Portrait />
         </section>
 
-        <Section id="experience" title="Experience">
-          {experience.map((job) => (
-            <article className="job" key={job.company + job.role}>
-              <header className="job-head">
-                <div>
-                  <h3>{job.role}</h3>
-                  <p className="org">
-                    {job.company}, {job.place.toLowerCase()}
-                  </p>
-                </div>
-                <p className="when">
-                  {job.start} to {job.end}
+        <div className="log">
+          <Section id="experience" title="Experience" command="git log --oneline">
+            {experience.map((job) => (
+              <Entry key={job.company + job.role} date={`${job.start} to ${job.end}`}>
+                <h3>{job.role}</h3>
+                <p>
+                  {job.company}, {job.place.toLowerCase()}
                 </p>
-              </header>
-              <Points items={job.points} />
-              <Stack items={job.stack} />
-            </article>
-          ))}
-        </Section>
-
-        <Section id="projects" title="Projects">
-          <article className="featured">
-            <h3>{featured.title}</h3>
-            <p className="lede">{featured.description}</p>
-            <Points items={featured.points} />
-            <Stack items={featured.tags} />
-            <ProjectLinks project={featured} />
-          </article>
-
-          <div className="project-grid">
-            {rest.map((p) => (
-              <article className="project" key={p.id}>
-                <h3>
-                  {p.title}
-                  {p.status && <span className="status">{p.status}</span>}
-                </h3>
-                <p className="muted">{p.description}</p>
-                <Stack items={p.tags} />
-                <div className="text-links">
-                  {p.live && (
-                    <a href={p.live} target="_blank" rel="noreferrer">
-                      Live site
-                    </a>
-                  )}
-                  {p.repo && (
-                    <a href={p.repo} target="_blank" rel="noreferrer">
-                      Code
-                    </a>
-                  )}
-                </div>
-              </article>
+                <Points items={job.points} />
+                <Stack items={job.stack} />
+              </Entry>
             ))}
-          </div>
-          <a className="more-link" href={profile.github} target="_blank" rel="noreferrer">
-            See all repositories on GitHub
-          </a>
-        </Section>
+          </Section>
 
-        <Section id="achievements" title="Achievements">
-          <dl className="rows">
+          <Section id="projects" title="Projects" command="git branch --list">
+            <div className="branch">
+              <Curve />
+              {projects.map((p) => (
+                <Project key={p.id} project={p} />
+              ))}
+              <Curve merge />
+            </div>
+          </Section>
+
+          <Section id="achievements" title="Achievements" command="git tag -n">
             {achievements.map((a) => (
-              <div className="row" key={a.title}>
-                <dt>{a.title}</dt>
-                <dd>
-                  <span>{a.text}</span>
-                  {a.link && (
-                    <a className="row-link" href={a.link.url} target="_blank" rel="noreferrer">
-                      {a.link.label} <ArrowIcon />
-                    </a>
-                  )}
-                </dd>
-              </div>
+              <Entry key={a.title} date={a.date}>
+                <h3>{a.title}</h3>
+                <p>{a.text}</p>
+                {a.link && <p><TextLink href={a.link.url}>{a.link.label}</TextLink></p>}
+              </Entry>
             ))}
-          </dl>
-        </Section>
+          </Section>
 
-        <Section id="blog" title="Writing">
-          {blog.map((b) => (
-            <a className="post" key={b.url} href={b.url} target="_blank" rel="noreferrer">
-              <span className="post-title">
-                {b.title} <ArrowIcon />
-              </span>
-              <span className="muted">{b.text}</span>
-            </a>
-          ))}
-        </Section>
-
-        <Section id="skills" title="Skills">
-          <dl className="rows">
-            {skills.map((s) => (
-              <div className="row" key={s.group}>
-                <dt>{s.group}</dt>
-                <dd>
-                  <Stack items={s.items} label={s.group} />
-                </dd>
-              </div>
+          <Section id="blog" title="Writing">
+            {blog.map((b) => (
+              <Entry key={b.url} date={b.where}>
+                <h3>
+                  <a href={b.url} target="_blank" rel="noreferrer">
+                    {b.title} <ArrowIcon />
+                  </a>
+                </h3>
+                <p>{b.text}</p>
+              </Entry>
             ))}
-          </dl>
-        </Section>
+          </Section>
 
-        <Section id="community" title="Community">
-          <dl className="rows">
+          <Section id="skills" title="Skills" command="go list -m all">
+            <dl className="skills">
+              {skills.map((s) => (
+                <div key={s.group}>
+                  <dt>{s.group}</dt>
+                  <dd>{s.items.join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+
+          <Section id="community" title="Community">
             {community.map((c) => (
-              <div className="row" key={c.title}>
-                <dt>{c.role}</dt>
-                <dd>
-                  <span className="row-title">{c.title}</span>
-                  {c.text && <span className="muted">{c.text}</span>}
-                </dd>
-              </div>
+              <Entry key={c.title} date={c.date}>
+                <h3>{c.title}</h3>
+                <p>{c.role}</p>
+                <p>{c.text}</p>
+              </Entry>
             ))}
-          </dl>
-        </Section>
+          </Section>
 
-        <Section id="contact" title="Contact">
-          <p className="contact-line">Want to talk about backend or AI work? Send me a message.</p>
-          <ContactForm />
-          <p className="contact-alt muted">Or find me here</p>
-          <div className="actions">
-            <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
-              <LinkedinIcon /> LinkedIn
-            </a>
-            <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
-              <GithubIcon /> GitHub
-            </a>
-            <a
-              className="btn"
-              href={profile.resume}
-              target="_blank"
-              rel="noreferrer"
-              data-umami-event="resume-click"
-              data-umami-event-location="contact"
-            >
-              <ResumeIcon /> Resume
-            </a>
-          </div>
-        </Section>
+          <Section id="contact" title="Contact">
+            <div className="contact">
+              <p className="contact-line">Want to talk about backend or AI work? Send me a message.</p>
+              <ContactForm />
+              <ProfileLinks location="contact" />
+            </div>
+          </Section>
+        </div>
       </main>
 
       <footer className="footer">© {YEAR} {profile.name}</footer>
