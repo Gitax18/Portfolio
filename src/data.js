@@ -31,10 +31,10 @@ export const experience = [
     start: 'Jan 2026',
     end: 'Jun 2026',
     points: [
-      'Built a Go **file server microservice** for batch processing and the GCP migration, cutting cloud costs by **15%**.',
-      'Built an **attachment-based phishing simulation service** that tracks whether each email is opened, clicked or submitted.',
-      'Implemented a **chain-of-thought AI service** on xAI Grok that writes email templates for each user.',
-      'Optimised Dockerfile build scripts, cutting build time by **45%**, from 36 to about 22 minutes.',
+      'Built a Go file server microservice for batch processing and the GCP migration, cutting cloud costs by **15%**.',
+      'Built an attachment-based phishing simulation service that tracks whether each email is opened, clicked or submitted.',
+      'Implemented a chain-of-thought AI service on xAI Grok that writes email templates for each user.',
+      'Optimised Dockerfile build scripts, cutting build time by **39%**, from 36 to about 22 minutes.',
     ],
     stack: ['Go', 'GCP', 'Docker', 'xAI Grok'],
   },
@@ -47,9 +47,9 @@ export const projects = [
     featured: true,
     description: 'Give it a GitHub repo and it writes the README, draws architecture and database diagrams, and creates context files for AI coding tools.',
     points: [
-      'A **Go API** hands work to **Python AI workers** through a **Postgres job queue**, with a Next.js frontend.',
-      'Uses **RAG** to pick the files that matter most, then checks that every file the AI cites really exists.',
-      'Runs on **AWS EC2** in Docker, deployed automatically by GitHub Actions.',
+      'A Go API hands work to Python AI workers through a Postgres job queue, with a Next.js frontend.',
+      'Uses RAG to pick the files that matter most, then checks that every file the AI cites really exists.',
+      'Runs on AWS EC2 in Docker, deployed automatically by GitHub Actions.',
     ],
     tags: ['Go', 'Python', 'Next.js', 'PostgreSQL', 'OpenAI', 'AWS'],
     repo: 'https://github.com/Gitax18/readmely',
@@ -83,7 +83,7 @@ export const projects = [
 export const achievements = [
   {
     title: 'Docker AI/ML Hackathon ’23',
-    text: 'Winner with ReadmeAI, an AI README generator.',
+    text: 'Winner with ReadMeAI, an AI README generator.',
     link: { label: 'Read about it on the Docker blog', url: 'https://www.docker.com/blog/readmeai-an-ai-powered-readme-generator-for-developers/' },
   },
   {

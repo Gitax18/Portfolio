@@ -19,6 +19,40 @@ function Rich({ text }) {
   return text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
 }
 
+function Nav() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <header
+      className="nav"
+      data-open={open || undefined}
+      onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+    >
+      <div className="nav-inner">
+        <a className="brand" href="#top" aria-label="Back to top">GS</a>
+        <button
+          className="menu-btn"
+          type="button"
+          aria-expanded={open}
+          aria-controls="section-nav"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
+        <nav id="section-nav" aria-label="Sections">
+          <ul>
+            {sections.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
 function Section({ id, title, children }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
@@ -85,7 +119,7 @@ function Pipeline() {
           </li>
         ))}
       </ol>
-      <figcaption>The layers I build, from the first request to deployment.</figcaption>
+      <figcaption>The layers I build, from the first request to deployment</figcaption>
     </figure>
   )
 }
@@ -167,18 +201,7 @@ export default function App() {
 
   return (
     <>
-      <header className="nav">
-        <a className="brand" href="#top" aria-label="Back to top">GS</a>
-        <nav aria-label="Sections">
-          <ul>
-            {sections.map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`}>{label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
+      <Nav />
 
       <main className="page" id="top">
         <section className="hero" aria-label="Introduction">
@@ -192,14 +215,8 @@ export default function App() {
             </p>
             <p className="about">{profile.about}</p>
             <div className="actions">
-              <a className="btn btn-primary" href={profile.linkedin} target="_blank" rel="noreferrer">
-                <LinkedinIcon /> LinkedIn
-              </a>
-              <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
-                <GithubIcon /> GitHub
-              </a>
               <a
-                className="btn"
+                className="btn btn-primary"
                 href={profile.resume}
                 target="_blank"
                 rel="noreferrer"
@@ -207,6 +224,9 @@ export default function App() {
                 data-umami-event-location="hero"
               >
                 <ResumeIcon /> Resume
+              </a>
+              <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
+                <GithubIcon /> GitHub
               </a>
             </div>
           </div>
@@ -330,9 +350,9 @@ export default function App() {
         <Section id="contact" title="Contact">
           <p className="contact-line">Want to talk about backend or AI work? Send me a message.</p>
           <ContactForm />
-          <p className="contact-alt muted">Or find me here:</p>
+          <p className="contact-alt muted">Or find me here</p>
           <div className="actions">
-            <a className="btn btn-primary" href={profile.linkedin} target="_blank" rel="noreferrer">
+            <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
               <LinkedinIcon /> LinkedIn
             </a>
             <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
