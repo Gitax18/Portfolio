@@ -6,6 +6,8 @@ import tallyScreen from './assets/tally.webp'
 import tallyScreenMobile from './assets/tally-mobile.webp'
 import trackcodeScreen from './assets/trackcode.webp'
 import trackcodeScreenMobile from './assets/trackcode-mobile.webp'
+import woodshedScreen from './assets/woodshed.webp'
+import woodshedScreenMobile from './assets/woodshed-mobile.webp'
 
 export const profile = {
   name: 'Gitanshu Sankhla',
@@ -42,6 +44,22 @@ export const experience = [
 // Newest first. Each project has one description and three points: how it works, a detail, where it runs.
 // The screens are the top of each live site, at 1440 x 900 and as it looks on a phone.
 export const projects = [
+  {
+    id: 'woodshed',
+    title: 'Woodshed',
+    date: 'Dec 2026',
+    screen: woodshedScreen,
+    screenMobile: woodshedScreenMobile,
+    description: 'Practise guitar with any song. It lifts the guitar out, so you can learn the part by ear or mute it and play along with the rest of the band.',
+    points: [
+      'A FastAPI server queues each song in SQLite, and a separate worker splits it with a Mel-Band RoFormer model.',
+      'Names the chords from the separated guitar, and shows how sure it is about each one.',
+      'Runs on your own computer, natively on Apple Silicon, so songs are never uploaded.',
+    ],
+    tags: ['Python', 'FastAPI', 'PyTorch', 'React', 'TypeScript'],
+    repo: 'https://github.com/Gitax18/woodshed',
+    live: 'https://woodshed.gitanshu.me',
+  },
   {
     id: 'trackcode',
     title: 'TrackCode',
